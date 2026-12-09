@@ -1,0 +1,88 @@
+{
+  "a516608569da5a3a405a0d4b2d9eee94cb78a88cb54358919381ff47144083ce": {
+    "recommendation": "Resolve the expired lock before taking on more rescheduling work. Verify the open dashboard review before counting it toward release readiness.",
+    "citations": [
+      "BOOK-103",
+      "PR-34"
+    ],
+    "questions": [],
+    "title": "",
+    "story": "",
+    "criteria": [],
+    "potential_ids": []
+  },
+  "ad1e5e924964719cb5896386ec1d17fe87b74e91cac2a3947d03368d0ae50346": {
+    "recommendation": "Agree on timing and consent before estimating. Compare the existing reminder request before splitting the story.",
+    "citations": [
+      "BOOK-107",
+      "BOOK-113"
+    ],
+    "questions": [],
+    "title": "Send one email reminder before an appointment",
+    "story": "As a customer, I want a reminder a day before my appointment so that I can plan my visit.",
+    "criteria": [
+      "For a confirmed appointment, send one email 24 hours before its start.",
+      "Skip cancelled appointments and customers who opted out.",
+      "Retry the same delivery event without sending a second email."
+    ],
+    "potential_ids": []
+  },
+  "0c5817487c409b440711e7db3da304761375b1000bdbd5c9ce6b37caee243758": {
+    "recommendation": "Confirm the inclusive cutoff and staff exceptions before replacing the current cancellation rule.",
+    "citations": [
+      "REQ-006",
+      "BOOK-101"
+    ],
+    "questions": [
+      "Does the exact cutoff allow cancellation? Draft assumes yes.",
+      "Can staff override the cutoff?",
+      "Should the rescheduling policy share this cutoff?"
+    ],
+    "title": "Enforce a 24-hour cancellation window",
+    "story": "As a customer, I want to cancel until 24 hours before my appointment so that I know when my slot becomes final.",
+    "criteria": [
+      "Given a confirmed booking exactly 24 hours away, cancellation succeeds and releases the slot once.",
+      "With 24 hours and one minute remaining, cancellation succeeds.",
+      "With 24 hours minus one minute remaining, reject the request and keep the slot reserved.",
+      "Compare UTC instants across daylight saving changes. A duplicate cancellation sends no second notification."
+    ],
+    "potential_ids": [
+      "REQ-007"
+    ]
+  },
+  "c60671ca4c321da3e971dfbb669f0de077de6a3f5959a44e186cb11e59f8bb7b": {
+    "recommendation": "Confirm the inclusive cutoff and staff exceptions before replacing the current cancellation rule.",
+    "citations": [
+      "REQ-006",
+      "BOOK-101"
+    ],
+    "questions": [
+      "Does the exact cutoff allow cancellation? Draft assumes yes.",
+      "Can staff override the cutoff?",
+      "Should the rescheduling policy share this cutoff?"
+    ],
+    "title": "Enforce a 24-hour cancellation window",
+    "story": "As a customer, I want to cancel until 24 hours before my appointment so that I know when my slot becomes final.",
+    "criteria": [
+      "Given a confirmed booking exactly 24 hours away, cancellation succeeds and releases the slot once.",
+      "With 24 hours and one minute remaining, cancellation succeeds.",
+      "With 24 hours minus one minute remaining, reject the request and keep the slot reserved.",
+      "Compare UTC instants across daylight saving changes. A duplicate cancellation sends no second notification."
+    ],
+    "potential_ids": [
+      "REQ-007"
+    ]
+  },
+  "b5858e583206f0a4e907985281d37fc3867a971b9a69abc204fb2a9c0ca15fe4": {
+    "recommendation": "Reproduce the expired hold first. Confirm that a failed move preserves the original booking.",
+    "citations": [
+      "BOOK-103",
+      "BOOK-104"
+    ],
+    "questions": [],
+    "title": "",
+    "story": "",
+    "criteria": [],
+    "potential_ids": []
+  }
+}

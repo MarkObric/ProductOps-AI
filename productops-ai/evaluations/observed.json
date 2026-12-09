@@ -1,0 +1,393 @@
+{
+  "total": 59,
+  "passed": 59,
+  "failed": 0,
+  "skipped": 0,
+  "unexecuted": [
+    "Live OpenAI quality, costs and account access",
+    "Real Jira Cloud tenant sync",
+    "Real GitHub repository sync"
+  ],
+  "metrics": {
+    "replay_structure": [
+      5,
+      5
+    ],
+    "citation_existence": [
+      10,
+      10
+    ],
+    "known_finding_hits": [
+      10,
+      10
+    ],
+    "linked_requirements": [
+      12,
+      14
+    ],
+    "impact_precision": 1.0,
+    "impact_recall": 1.0,
+    "unsupported_factual_claim_rate": null,
+    "approval_policy_cases": [
+      6,
+      6
+    ]
+  },
+  "limits": "Gold sets cover three BookFlow requirements. Citation existence is not semantic entailment. Authored replay and provider doubles do not measure live language-model quality.",
+  "cases": [
+    {
+      "id": "EV-01",
+      "scenario": "Markdown heading excluded",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-02",
+      "scenario": "JSON text record normalized",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-03",
+      "scenario": "Two independent requirements identified",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-04",
+      "scenario": "New backlog ID reserved without writes",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-05",
+      "scenario": "New epic linked to draft",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-06",
+      "scenario": "Ambiguity surfaced",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-07",
+      "scenario": "Missing acceptance criteria",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-08",
+      "scenario": "Duplicate candidate",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-09",
+      "scenario": "Dependency referenced only in prose",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-10",
+      "scenario": "Oversized story split",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-11",
+      "scenario": "Expired blocker ranked first",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-12",
+      "scenario": "Immediate prerequisite",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-13",
+      "scenario": "Downstream propagation",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-14",
+      "scenario": "Graph has no initial cycle",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-15",
+      "scenario": "Introduced cycle detected",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-16",
+      "scenario": "Existing cancellation policy selected",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-17",
+      "scenario": "Boundary, before and after",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-18",
+      "scenario": "Conflicting original identified",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-19",
+      "scenario": "Inferred rescheduling rule separated",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-20",
+      "scenario": "Notification PR linked",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-21",
+      "scenario": "Exposure across releases",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-22",
+      "scenario": "Exact issue impact for REQ-006",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-23",
+      "scenario": "Exact issue impact for REQ-007",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-24",
+      "scenario": "Exact issue impact for REQ-013",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-25",
+      "scenario": "Reconcile points",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-26",
+      "scenario": "Reconcile earned",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-27",
+      "scenario": "Reconcile blocked",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-28",
+      "scenario": "Reconcile ready",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-29",
+      "scenario": "Reconcile covered",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-30",
+      "scenario": "Reconcile overdue",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-31",
+      "scenario": "Evidence for done_open",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-32",
+      "scenario": "Evidence for orphan",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-33",
+      "scenario": "Evidence for quiet",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-34",
+      "scenario": "Evidence for aging",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-35",
+      "scenario": "Evidence for blocked",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-36",
+      "scenario": "Evidence for scope",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-37",
+      "scenario": "Evidence for waiting",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-38",
+      "scenario": "Evidence for overdue",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-39",
+      "scenario": "Evidence for goal",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-40",
+      "scenario": "Evidence for ci",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-41",
+      "scenario": "New and resolved blockers",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-42",
+      "scenario": "Gap answer grounded",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-43",
+      "scenario": "Unknown issue abstention",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-44",
+      "scenario": "No ranking people",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-45",
+      "scenario": "Authored replay · impact",
+      "outcome": "passed",
+      "execution": "authored replay"
+    },
+    {
+      "id": "EV-46",
+      "scenario": "Authored replay · brief",
+      "outcome": "passed",
+      "execution": "authored replay"
+    },
+    {
+      "id": "EV-47",
+      "scenario": "Authored replay · backlog",
+      "outcome": "passed",
+      "execution": "authored replay"
+    },
+    {
+      "id": "EV-48",
+      "scenario": "Authored replay · copilot",
+      "outcome": "passed",
+      "execution": "authored replay"
+    },
+    {
+      "id": "EV-49",
+      "scenario": "Authored replay · requirement",
+      "outcome": "passed",
+      "execution": "authored replay"
+    },
+    {
+      "id": "EV-50",
+      "scenario": "Every replay citation exists",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-51",
+      "scenario": "Unknown request uses local rules",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-52",
+      "scenario": "Malformed output stopped after two retries",
+      "outcome": "passed",
+      "execution": "provider double"
+    },
+    {
+      "id": "EV-53",
+      "scenario": "API error isolated",
+      "outcome": "passed",
+      "execution": "provider double"
+    },
+    {
+      "id": "EV-54",
+      "scenario": "Queue leaves baseline unchanged",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-55",
+      "scenario": "Rejection preserved original",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-56",
+      "scenario": "Approval changes local policy",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-57",
+      "scenario": "Decision log retains both outcomes",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-58",
+      "scenario": "Reset restores seeded snapshots",
+      "outcome": "passed",
+      "execution": "deterministic"
+    },
+    {
+      "id": "EV-59",
+      "scenario": "Connected approval cannot execute externally",
+      "outcome": "passed",
+      "execution": "fixture adapter"
+    }
+  ]
+}

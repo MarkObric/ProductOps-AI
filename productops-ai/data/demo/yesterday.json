@@ -1,0 +1,746 @@
+{
+  "name": "BookFlow",
+  "asof": "2026-12-08",
+  "sprint": "Sprint 3",
+  "start": "2026-12-01",
+  "end": "2026-12-14",
+  "goal": "Let customers cancel or reschedule a booking without losing their slot.",
+  "goals": {
+    "GOAL-01": "Make self-service booking reliable",
+    "GOAL-02": "Reduce manual work for owners"
+  },
+  "reqs": {
+    "REQ-001": "Register by email, verify ownership, sign in and recover access.",
+    "REQ-002": "Customers manage only their own profiles. Owners administer their business.",
+    "REQ-003": "Owners publish services with duration, price and working hours.",
+    "REQ-004": "Return only free slots in the business time zone and hold a slot atomically.",
+    "REQ-005": "Confirm one booking per free slot and reject simultaneous duplicates.",
+    "REQ-006": "Allow customers to cancel any time before the appointment starts. Release the slot.",
+    "REQ-007": "Move an appointment to a free slot without losing the original on failure.",
+    "REQ-008": "Send one confirmation, cancellation or reschedule email per event.",
+    "REQ-009": "Show daily appointments and booking status in an owner dashboard.",
+    "REQ-010": "Export weekly counts by service as CSV for the signed-in business.",
+    "REQ-011": "Enforce tenant isolation and expire idle sessions after 30 minutes.",
+    "REQ-012": "Return availability in under 400 ms at p95 with 50 simultaneous clients.",
+    "REQ-013": "Offer a waitlist when all slots for a selected date are full.",
+    "REQ-014": "Purge personal data from exported reports after 30 days."
+  },
+  "epics": {
+    "EPIC-001": "Identity & access",
+    "EPIC-002": "Service catalog",
+    "EPIC-003": "Booking engine",
+    "EPIC-004": "Appointment changes",
+    "EPIC-005": "Customer messaging",
+    "EPIC-006": "Business insights"
+  },
+  "issues": {
+    "BOOK-81": {
+      "title": "Verify new accounts",
+      "kind": "Story",
+      "body": "As a customer, I want to verify new accounts so that I can manage appointments independently.",
+      "ac": [
+        "Unverified accounts cannot open the booking form."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 5.0,
+      "sprint": "Sprint 1",
+      "epic": "EPIC-001",
+      "req": "REQ-001",
+      "deps": [],
+      "component": "Identity",
+      "release": "Pilot",
+      "owner": "Theo",
+      "added": null,
+      "due": null,
+      "done": "2026-11-13",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-82": {
+      "title": "Create business and customer profiles",
+      "kind": "Story",
+      "body": "As a customer, I want to create business and customer profiles so that I can manage appointments independently.",
+      "ac": [
+        "An owner can create a business with a unique slug."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 3.0,
+      "sprint": "Sprint 1",
+      "epic": "EPIC-001",
+      "req": "REQ-002",
+      "deps": [],
+      "component": "Identity",
+      "release": "Pilot",
+      "owner": "Sam",
+      "added": null,
+      "due": null,
+      "done": "2026-11-13",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-83": {
+      "title": "Publish a service",
+      "kind": "Story",
+      "body": "As a business owner, I want to publish a service so that I can manage appointments independently.",
+      "ac": [
+        "A service without a positive duration is rejected."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 5.0,
+      "sprint": "Sprint 1",
+      "epic": "EPIC-002",
+      "req": "REQ-003",
+      "deps": [],
+      "component": "Catalog",
+      "release": "Pilot",
+      "owner": "Lena",
+      "added": null,
+      "due": null,
+      "done": "2026-11-13",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-84": {
+      "title": "Enforce tenant boundaries",
+      "kind": "Task",
+      "body": "Enforce tenant isolation and expire idle sessions after 30 minutes.",
+      "ac": [
+        "Cross-tenant profile requests return 403."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 5.0,
+      "sprint": "Sprint 1",
+      "epic": "EPIC-001",
+      "req": "REQ-011",
+      "deps": [],
+      "component": "Identity",
+      "release": "Pilot",
+      "owner": "Mia",
+      "added": null,
+      "due": null,
+      "done": "2026-11-13",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-91": {
+      "title": "Calculate free slots",
+      "kind": "Story",
+      "body": "As a customer, I want to calculate free slots so that I can manage appointments independently.",
+      "ac": [
+        "Reserved slots are excluded from availability."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 8.0,
+      "sprint": "Sprint 2",
+      "epic": "EPIC-003",
+      "req": "REQ-004",
+      "deps": [
+        "BOOK-83"
+      ],
+      "component": "Availability",
+      "release": "Pilot",
+      "owner": "Lena",
+      "added": null,
+      "due": null,
+      "done": "2026-11-27",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-92": {
+      "title": "Confirm an appointment",
+      "kind": "Story",
+      "body": "As a customer, I want to confirm an appointment so that I can manage appointments independently.",
+      "ac": [
+        "A successful request returns a unique booking ID."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 5.0,
+      "sprint": "Sprint 2",
+      "epic": "EPIC-003",
+      "req": "REQ-005",
+      "deps": [
+        "BOOK-91"
+      ],
+      "component": "Booking API",
+      "release": "Pilot",
+      "owner": "Mia",
+      "added": null,
+      "due": null,
+      "done": "2026-11-27",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-93": {
+      "title": "Send confirmation emails",
+      "kind": "Story",
+      "body": "As a customer, I want to send confirmation emails so that I can manage appointments independently.",
+      "ac": [
+        "Retrying a confirmation sends only one email."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 3.0,
+      "sprint": "Sprint 2",
+      "epic": "EPIC-005",
+      "req": "REQ-008",
+      "deps": [
+        "BOOK-92"
+      ],
+      "component": "Mailer",
+      "release": "Pilot",
+      "owner": "Theo",
+      "added": null,
+      "due": null,
+      "done": "2026-11-27",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-94": {
+      "title": "Prevent duplicate reservations",
+      "kind": "Bug",
+      "body": "Confirm one booking per free slot and reject simultaneous duplicates.",
+      "ac": [
+        "Two simultaneous writes yield one booking."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 5.0,
+      "sprint": "Sprint 2",
+      "epic": "EPIC-003",
+      "req": "REQ-005",
+      "deps": [],
+      "component": "Booking API",
+      "release": "Pilot",
+      "owner": "Sam",
+      "added": null,
+      "due": null,
+      "done": "2026-11-27",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-101": {
+      "title": "Cancel an appointment",
+      "kind": "Story",
+      "body": "As a customer, I want to cancel an appointment so that I can manage appointments independently.",
+      "ac": [
+        "Customers may cancel any time before the start."
+      ],
+      "status": "Done",
+      "priority": "High",
+      "points": 5.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-004",
+      "req": "REQ-006",
+      "deps": [
+        "BOOK-92"
+      ],
+      "component": "Booking API",
+      "release": "Pilot",
+      "owner": "Theo",
+      "added": "2026-12-01",
+      "due": null,
+      "done": "2026-12-03",
+      "blocked": null,
+      "reason": "",
+      "value": 5,
+      "history": []
+    },
+    "BOOK-102": {
+      "title": "Return cancelled slots to availability",
+      "kind": "Story",
+      "body": "As a customer, I want to return cancelled slots to availability so that I can manage appointments independently.",
+      "ac": [
+        "A cancelled slot appears in the next availability response."
+      ],
+      "status": "Done",
+      "priority": "High",
+      "points": 3.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-004",
+      "req": "REQ-006",
+      "deps": [
+        "BOOK-101"
+      ],
+      "component": "Availability",
+      "release": "Pilot",
+      "owner": "Sam",
+      "added": "2026-12-01",
+      "due": null,
+      "done": "2026-12-06",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-103": {
+      "title": "Fix stale reservation locks",
+      "kind": "Bug",
+      "body": "Move an appointment to a free slot without losing the original on failure.",
+      "ac": [
+        "Expired holds are released before another move."
+      ],
+      "status": "Blocked",
+      "priority": "Critical",
+      "points": 3.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-004",
+      "req": "REQ-007",
+      "deps": [
+        "BOOK-91"
+      ],
+      "component": "Slot lock",
+      "release": "Pilot",
+      "owner": "Lena",
+      "added": "2026-12-01",
+      "due": "2026-12-08",
+      "done": null,
+      "blocked": "2026-12-05",
+      "reason": "The staging lock service still returns expired holds.",
+      "value": 5,
+      "history": []
+    },
+    "BOOK-104": {
+      "title": "Reschedule without losing the original slot",
+      "kind": "Story",
+      "body": "As a customer, I want to reschedule without losing the original slot so that I can manage appointments independently.",
+      "ac": [
+        "Failed moves preserve the old reservation."
+      ],
+      "status": "In progress",
+      "priority": "High",
+      "points": 5.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-004",
+      "req": "REQ-007",
+      "deps": [
+        "BOOK-103"
+      ],
+      "component": "Booking API",
+      "release": "Pilot",
+      "owner": "Mia",
+      "added": "2026-12-01",
+      "due": "2026-12-11",
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 5,
+      "history": []
+    },
+    "BOOK-105": {
+      "title": "Notify customers after cancellation",
+      "kind": "Story",
+      "body": "As a customer, I want to notify customers after cancellation so that I can manage appointments independently.",
+      "ac": [
+        "A single cancellation email follows a successful change."
+      ],
+      "status": "In progress",
+      "priority": "High",
+      "points": 3.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-005",
+      "req": "REQ-008",
+      "deps": [
+        "BOOK-101"
+      ],
+      "component": "Mailer",
+      "release": "Pilot",
+      "owner": "Theo",
+      "added": "2026-12-01",
+      "due": "2026-12-11",
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-106": {
+      "title": "Show booking status on the dashboard",
+      "kind": "Story",
+      "body": "As a business owner, I want to show booking status on the dashboard so that I can manage appointments independently.",
+      "ac": [
+        "A cancelled booking shows a Cancelled label."
+      ],
+      "status": "In progress",
+      "priority": "Medium",
+      "points": 3.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-006",
+      "req": "REQ-009",
+      "deps": [
+        "BOOK-101"
+      ],
+      "component": "Owner portal",
+      "release": "Pilot",
+      "owner": "Sam",
+      "added": "2026-12-01",
+      "due": null,
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-107": {
+      "title": "Improve appointment reminders",
+      "kind": "Story",
+      "body": "Make reminders better and faster.",
+      "ac": [],
+      "status": "To do",
+      "priority": "Medium",
+      "points": 3.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-005",
+      "req": "REQ-008",
+      "deps": [
+        "BOOK-93"
+      ],
+      "component": "Mailer",
+      "release": "Pilot",
+      "owner": "Lena",
+      "added": "2026-12-01",
+      "due": "2026-12-14",
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-108": {
+      "title": "Measure availability latency",
+      "kind": "Task",
+      "body": "Return availability in under 400 ms at p95 with 50 simultaneous clients.",
+      "ac": [
+        "Record p95 under 50 concurrent clients."
+      ],
+      "status": "In progress",
+      "priority": "Medium",
+      "points": 2.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-003",
+      "req": "REQ-012",
+      "deps": [],
+      "component": "Availability",
+      "release": "Pilot",
+      "owner": "Mia",
+      "added": "2026-12-01",
+      "due": null,
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-109": {
+      "title": "Confirm rescheduled appointments",
+      "kind": "Story",
+      "body": "As a customer, I want to confirm rescheduled appointments so that I can manage appointments independently.",
+      "ac": [
+        "Successful moves show the new time and date."
+      ],
+      "status": "To do",
+      "priority": "High",
+      "points": 3.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-004",
+      "req": "REQ-007",
+      "deps": [
+        "BOOK-104"
+      ],
+      "component": "Customer UI",
+      "release": "Pilot",
+      "owner": "Theo",
+      "added": "2026-12-01",
+      "due": "2026-12-14",
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-110": {
+      "title": "Expire idle sessions",
+      "kind": "Task",
+      "body": "Enforce tenant isolation and expire idle sessions after 30 minutes.",
+      "ac": [
+        "A session is invalid after 30 idle minutes."
+      ],
+      "status": "Done",
+      "priority": "Medium",
+      "points": 2.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-001",
+      "req": "REQ-011",
+      "deps": [],
+      "component": "Identity",
+      "release": "Pilot",
+      "owner": "Sam",
+      "added": "2026-12-01",
+      "due": null,
+      "done": "2026-12-04",
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-111": {
+      "title": "Correct daylight saving offsets",
+      "kind": "Bug",
+      "body": "Return only free slots in the business time zone and hold a slot atomically.",
+      "ac": [
+        "Repeated clock times display their UTC offsets."
+      ],
+      "status": "Blocked",
+      "priority": "High",
+      "points": 2.0,
+      "sprint": "Sprint 3",
+      "epic": "EPIC-003",
+      "req": "REQ-004",
+      "deps": [],
+      "component": "Availability",
+      "release": "Pilot",
+      "owner": "Lena",
+      "added": "2026-12-07",
+      "due": "2026-12-10",
+      "done": null,
+      "blocked": "2026-12-08",
+      "reason": "Waiting for time zone sample",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-112": {
+      "title": "Export weekly service counts",
+      "kind": "Story",
+      "body": "As a business owner, I want to export weekly service counts so that I can manage appointments independently.",
+      "ac": [
+        "The CSV contains one row per service."
+      ],
+      "status": "To do",
+      "priority": "Medium",
+      "points": 5.0,
+      "sprint": "Backlog",
+      "epic": "EPIC-006",
+      "req": "REQ-010",
+      "deps": [
+        "BOOK-106"
+      ],
+      "component": "Reports",
+      "release": "Insights",
+      "owner": "Mia",
+      "added": null,
+      "due": null,
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-113": {
+      "title": "Improve appointment reminders for customers",
+      "kind": "Story",
+      "body": "As a customer, I want to improve appointment reminders for customers so that I can manage appointments independently.",
+      "ac": [],
+      "status": "To do",
+      "priority": "Low",
+      "points": 0.0,
+      "sprint": "Backlog",
+      "epic": "EPIC-005",
+      "req": "REQ-008",
+      "deps": [],
+      "component": "Mailer",
+      "release": "Insights",
+      "owner": "Theo",
+      "added": null,
+      "due": null,
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-114": {
+      "title": "Show cancellation and reschedule history",
+      "kind": "Story",
+      "body": "As a business owner, I want to show cancellation and reschedule history so that I can manage appointments independently. Requires BOOK-104.",
+      "ac": [
+        "Owners can browse past changes."
+      ],
+      "status": "To do",
+      "priority": "Low",
+      "points": 13.0,
+      "sprint": "Backlog",
+      "epic": "EPIC-006",
+      "req": "REQ-009",
+      "deps": [],
+      "component": "Owner portal",
+      "release": "Insights",
+      "owner": "Sam",
+      "added": null,
+      "due": null,
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    },
+    "BOOK-115": {
+      "title": "Email a receipt after a move",
+      "kind": "Story",
+      "body": "As a customer, I want to email a receipt after a move so that I can manage appointments independently.",
+      "ac": [
+        "One receipt references the new slot."
+      ],
+      "status": "To do",
+      "priority": "Medium",
+      "points": 3.0,
+      "sprint": "Backlog",
+      "epic": "EPIC-005",
+      "req": "REQ-008",
+      "deps": [
+        "BOOK-104"
+      ],
+      "component": "Mailer",
+      "release": "Insights",
+      "owner": "Lena",
+      "added": null,
+      "due": null,
+      "done": null,
+      "blocked": null,
+      "reason": "",
+      "value": 3,
+      "history": []
+    }
+  },
+  "prs": {
+    "PR-31": {
+      "title": "Cancel booking endpoint",
+      "issues": [
+        "BOOK-101"
+      ],
+      "state": "merged",
+      "opened": "2026-12-01",
+      "review": "Approved",
+      "ci": "Passed",
+      "branch": "work/31",
+      "merged": "2026-12-03",
+      "sha": "abc31ef"
+    },
+    "PR-32": {
+      "title": "Invalidate slot cache",
+      "issues": [
+        "BOOK-102"
+      ],
+      "state": "merged",
+      "opened": "2026-12-04",
+      "review": "Approved",
+      "ci": "Passed",
+      "branch": "work/32",
+      "merged": "2026-12-06",
+      "sha": "abc32ef"
+    },
+    "PR-33": {
+      "title": "Cancellation email handler",
+      "issues": [
+        "BOOK-105"
+      ],
+      "state": "open",
+      "opened": "2026-12-03",
+      "review": "Changes requested",
+      "ci": "Failed",
+      "branch": "work/33",
+      "merged": null,
+      "sha": "abc33ef"
+    },
+    "PR-34": {
+      "title": "Render customer booking states",
+      "issues": [
+        "BOOK-106"
+      ],
+      "state": "open",
+      "opened": "2026-12-08",
+      "review": "Pending",
+      "ci": "Passed",
+      "branch": "work/34",
+      "merged": null,
+      "sha": "abc34ef"
+    },
+    "PR-36": {
+      "title": "Resolve offset during clock change",
+      "issues": [
+        "BOOK-111"
+      ],
+      "state": "open",
+      "opened": "2026-12-08",
+      "review": "Pending",
+      "ci": "Passed",
+      "branch": "work/36",
+      "merged": null,
+      "sha": "abc36ef"
+    },
+    "PR-37": {
+      "title": "Enforce idle timeout",
+      "issues": [
+        "BOOK-110"
+      ],
+      "state": "merged",
+      "opened": "2026-12-02",
+      "review": "Approved",
+      "ci": "Passed",
+      "branch": "work/37",
+      "merged": "2026-12-04",
+      "sha": "abc37ef"
+    }
+  },
+  "releases": {
+    "Pilot": "2026-12-16",
+    "Insights": "2027-01-18"
+  },
+  "commits": {
+    "7237caf": "BOOK-105 deduplicate email events",
+    "a847a63": "BOOK-103 reproduce stale locks"
+  },
+  "provenance": {
+    "Jira": "BookFlow fixture · BOOK",
+    "GitHub": "bookflow/api · fixture",
+    "Requirements": "BookFlow baseline v1"
+  },
+  "repo_data": {
+    "goal_links": {
+      "REQ-001": "GOAL-01",
+      "REQ-002": "GOAL-02",
+      "REQ-003": "GOAL-02",
+      "REQ-004": "GOAL-01",
+      "REQ-005": "GOAL-01",
+      "REQ-006": "GOAL-01",
+      "REQ-007": "GOAL-01",
+      "REQ-008": "GOAL-01",
+      "REQ-009": "GOAL-02",
+      "REQ-010": "GOAL-02",
+      "REQ-011": "GOAL-01",
+      "REQ-012": "GOAL-01",
+      "REQ-013": "GOAL-01",
+      "REQ-014": "GOAL-02"
+    }
+  }
+}
